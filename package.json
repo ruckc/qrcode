@@ -10,14 +10,19 @@
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
   },
   "devDependencies": {
-    "@sveltejs/adapter-static": "latest",
-    "@sveltejs/kit": "latest",
-    "svelte": "latest",
-    "svelte-check": "latest",
-    "typescript": "latest",
-    "vite": "latest"
+    "@sveltejs/adapter-static": "^4.0.1",
+    "@sveltejs/kit": "^3.1.1",
+    "@types/qrcode": "^1.5.6",
+    "svelte": "^5.57.3",
+    "svelte-check": "^4.7.8",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.7"
   },
   "dependencies": {
-    "qrcode": "latest"
+    "@ruckc/truss-ui": "^1.17.1",
+    "qrcode": "^1.5.4"
+  },
+  "engines": {
+    "node": ">=22.17"
   }
 }
