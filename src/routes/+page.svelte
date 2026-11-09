@@ -1,30 +1,45 @@
 <script lang="ts">
-  import { onMount } from 'svelte';
   import QRCode from 'qrcode';
+  import {
+    Button,
+    Callout,
+    Card,
+    ColorPicker,
+    Container,
+    Grid,
+    Heading,
+    Slider,
+    Stack,
+    Text,
+    Textarea
+  } from '@ruckc/truss-ui';
 
-  let text = 'https://github.com/ruckc/qrcode';
-  let size = 280;
-  let margin = 2;
-  let dark = '#111827';
-  let light = '#ffffff';
-  let dataUrl = '';
-  let error = '';
+  let text = $state('https://github.com/ruckc/qrcode');
+  let size = $state(280);
+  let margin = $state(2);
+  let dark = $state('#111827');
+  let light = $state('#ffffff');
+  let dataUrl = $state('');
+  let error = $state('');
 
-  async function generate() {
-    error = '';
-    try {
-      dataUrl = await QRCode.toDataURL(text || ' ', {
-        width: size,
-        margin,
-        color: {
-          dark,
-          light
-        }
+  $effect(() => {
+    const opts = { width: size, margin, color: { dark, light } };
+    const input = text || ' ';
+    let stale = false;
+    QRCode.toDataURL(input, opts)
+      .then((url) => {
+        if (stale) return;
+        dataUrl = url;
+        error = '';
+      })
+      .catch((e) => {
+        if (stale) return;
+        error = e instanceof Error ? e.message : 'Could not generate QR code';
       });
-    } catch (e) {
-      error = e instanceof Error ? e.message : 'Could not generate QR code';
-    }
-  }
+    return () => {
+      stale = true;
+    };
+  });
 
   function download() {
     if (!dataUrl) return;
@@ -33,14 +48,6 @@
     a.download = 'qrcode.png';
     a.click();
   }
-
-  onMount(generate);
-
-  $: text, generate();
-  $: size, generate();
-  $: margin, generate();
-  $: dark, generate();
-  $: light, generate();
 </script>
 
 <svelte:head>
@@ -48,155 +55,77 @@
   <meta name="description" content="Simple SvelteKit QR code creator" />
 </svelte:head>
 
-<main class="wrap">
-  <section class="card controls">
-    <h1>QR Code Creator</h1>
+<Container as="main" size="lg" class="wrap">
+  <Stack gap={6}>
+    <Heading level={1} size="2xl">QR Code Creator</Heading>
 
-    <label>
-      Text / URL
-      <textarea rows="4" bind:value={text} placeholder="Enter any text or URL"></textarea>
-    </label>
+    <Grid min="20rem" gap={4}>
+      <Card>
+        {#snippet header()}<Heading level={2} size="md">Settings</Heading>{/snippet}
+        <Stack gap={4}>
+          <Textarea
+            label="Text / URL"
+            rows={4}
+            autosize
+            bind:value={text}
+            placeholder="Enter any text or URL"
+          />
 
-    <div class="row">
-      <label>
-        Size ({size}px)
-        <input type="range" min="128" max="512" step="8" bind:value={size} />
-      </label>
+          <Grid min="12rem" gap={4}>
+            <Slider
+              label="Size"
+              min={128}
+              max={512}
+              step={8}
+              format={(n) => `${n}px`}
+              numberInput
+              bind:value={size}
+            />
+            <Slider label="Margin" min={0} max={8} step={1} marks numberInput bind:value={margin} />
+          </Grid>
 
-      <label>
-        Margin ({margin})
-        <input type="range" min="0" max="8" step="1" bind:value={margin} />
-      </label>
-    </div>
+          <Grid min="12rem" gap={4}>
+            <ColorPicker label="Foreground" bind:value={dark} />
+            <ColorPicker label="Background" bind:value={light} />
+          </Grid>
 
-    <div class="row colors">
-      <label>
-        Foreground
-        <input type="color" bind:value={dark} />
-      </label>
-      <label>
-        Background
-        <input type="color" bind:value={light} />
-      </label>
-    </div>
+          {#if error}
+            <Callout intent="danger" title="Could not generate QR code">{error}</Callout>
+          {/if}
+        </Stack>
+        {#snippet actions()}
+          <Button icon="download" onclick={download} disabled={!dataUrl}>Download PNG</Button>
+        {/snippet}
+      </Card>
 
-    <button on:click={download} disabled={!dataUrl}>Download PNG</button>
-    {#if error}<p class="err">{error}</p>{/if}
-  </section>
-
-  <section class="card preview">
-    <h2>Preview</h2>
-    {#if dataUrl}
-      <img src={dataUrl} alt="Generated QR code" width={size} height={size} />
-    {:else}
-      <p>Generating…</p>
-    {/if}
-  </section>
-</main>
+      <Card>
+        {#snippet header()}<Heading level={2} size="md">Preview</Heading>{/snippet}
+        <div class="preview">
+          {#if dataUrl}
+            <img src={dataUrl} alt="Generated QR code" width={size} height={size} />
+          {:else}
+            <Text tone="muted">Generating…</Text>
+          {/if}
+        </div>
+      </Card>
+    </Grid>
+  </Stack>
+</Container>
 
 <style>
-  .wrap {
-    max-width: 1000px;
-    margin: 2rem auto;
-    padding: 0 1rem;
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 1rem;
-  }
-
-  .card {
-    background: white;
-    border: 1px solid #e2e8f0;
-    border-radius: 12px;
-    padding: 1rem;
-  }
-
-  h1 {
-    margin: 0 0 1rem;
-    font-size: 1.4rem;
-  }
-
-  h2 {
-    margin-top: 0;
-    font-size: 1.1rem;
-  }
-
-  label {
-    display: block;
-    font-size: 0.9rem;
-    font-weight: 600;
-    color: #334155;
-    margin-bottom: 0.75rem;
-  }
-
-  textarea,
-  input[type='range'] {
-    width: 100%;
-    margin-top: 0.4rem;
-  }
-
-  textarea {
-    resize: vertical;
-    min-height: 84px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    padding: 0.65rem;
-    font: inherit;
-  }
-
-  .row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
-  }
-
-  .colors input {
-    width: 100%;
-    height: 40px;
-    border: 1px solid #cbd5e1;
-    border-radius: 8px;
-    padding: 0.2rem;
-    background: white;
-  }
-
-  button {
-    margin-top: 0.4rem;
-    width: 100%;
-    border: none;
-    border-radius: 8px;
-    padding: 0.75rem;
-    background: #2563eb;
-    color: white;
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  button:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
+  :global(.wrap) {
+    padding-block: var(--tr-space-8);
   }
 
   .preview {
-    text-align: center;
+    display: grid;
+    place-items: center;
   }
 
   .preview img {
     max-width: 100%;
     height: auto;
-    border: 1px solid #e2e8f0;
-    border-radius: 8px;
-    padding: 0.75rem;
-    background: white;
-  }
-
-  .err {
-    margin-top: 0.6rem;
-    color: #dc2626;
-  }
-
-  @media (max-width: 860px) {
-    .wrap {
-      grid-template-columns: 1fr;
-    }
+    border: 1px solid var(--tr-outline-variant);
+    border-radius: var(--tr-radius-md);
   }
 </style>
