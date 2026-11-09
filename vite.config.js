@@ -9,10 +9,7 @@ export default defineConfig({
         pages: 'build',
         assets: 'build',
         fallback: '404.html'
-      }),
-      paths: {
-        base: process.env.NODE_ENV === 'production' ? '/qrcode' : ''
-      }
+      })
     })
   ]
 });
