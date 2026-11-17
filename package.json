@@ -19,7 +19,7 @@
     "vite": "^8.3.7"
   },
   "dependencies": {
-    "@ruckc/truss-ui": "^1.36.1",
+    "@ruckc/truss-ui": "^1.37.2",
     "qrcode": "^1.5.4"
   },
   "engines": {
