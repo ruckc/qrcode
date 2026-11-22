@@ -1,0 +1,39 @@
+0 verbose cli /usr/local/bin/node /usr/local/bin/npm
+1 info using npm@11.19.1
+2 info using node@v24.22.2
+3 silly config load:file:/usr/local/lib/node_modules/npm/npmrc
+4 silly config load:file:/work/wt/run-812-0/.npmrc
+5 silly config load:file:/home/enzarb/.npmrc
+6 silly config load:file:/usr/local/etc/npmrc
+7 verbose title npm view @actions/checkout
+8 verbose argv "view" "@actions/checkout"
+9 verbose logfile logs-max:10 dir:/work/wt/run-812-0/.npm-cache/_logs/2026-11-22T06_51_10_603Z-
+10 verbose logfile /work/wt/run-812-0/.npm-cache/_logs/2026-11-22T06_51_10_603Z-debug-0.log
+11 silly logfile start cleaning logs, removing 1 files
+12 silly logfile done cleaning log files
+13 http fetch GET 404 https://registry.npmjs.org/@actions%2fcheckout 205ms (cache skip)
+14 verbose stack HttpErrorGeneral: 404 Not Found - GET https://registry.npmjs.org/@actions%2fcheckout - Not found
+14 verbose stack     at /usr/local/lib/node_modules/npm/node_modules/npm-registry-fetch/lib/check-response.js:103:15
+14 verbose stack     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+14 verbose stack     at async RegistryFetcher.packument (/usr/local/lib/node_modules/npm/node_modules/pacote/lib/registry.js:90:19)
+14 verbose stack     at async #getData (/usr/local/lib/node_modules/npm/lib/commands/view.js:133:20)
+14 verbose stack     at async #viewPackage (/usr/local/lib/node_modules/npm/lib/commands/view.js:110:28)
+14 verbose stack     at async View.exec (/usr/local/lib/node_modules/npm/lib/commands/view.js:69:5)
+14 verbose stack     at async Npm.exec (/usr/local/lib/node_modules/npm/lib/npm.js:193:9)
+14 verbose stack     at async module.exports (/usr/local/lib/node_modules/npm/lib/cli/entry.js:67:5)
+15 verbose statusCode 404
+16 verbose pkgid @actions/checkout@*
+17 error code E404
+18 error 404 Not Found - GET https://registry.npmjs.org/@actions%2fcheckout - Not found
+19 error 404
+20 error 404  The requested resource '@actions/checkout@*' could not be found or you do not have permission to access it.
+21 error 404
+22 error 404 Note that you can also install from a
+23 error 404 tarball, folder, http url, or git url.
+24 verbose cwd /work/wt/run-812-0
+25 verbose os Linux 4.19.0-gvisor
+26 verbose node v24.22.2
+27 verbose npm  v11.19.1
+28 verbose exit 1
+29 verbose code 1
+30 error A complete log of this run can be found in: /work/wt/run-812-0/.npm-cache/_logs/2026-11-22T06_51_10_603Z-debug-0.log
