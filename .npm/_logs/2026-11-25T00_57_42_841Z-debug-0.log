@@ -1,0 +1,19 @@
+0 verbose cli /usr/local/bin/node /usr/local/bin/npm
+1 info using npm@11.19.1
+2 info using node@v24.22.2
+3 silly config load:file:/usr/local/lib/node_modules/npm/npmrc
+4 silly config load:file:/work/wt/run-899-2/.npmrc
+5 silly config load:file:/usr/local/etc/npmrc
+6 verbose title npm list typescript
+7 verbose argv "list" "typescript"
+8 verbose logfile logs-max:10 dir:/work/wt/run-899-2/.npm/_logs/2026-11-25T00_57_42_841Z-
+9 verbose logfile /work/wt/run-899-2/.npm/_logs/2026-11-25T00_57_42_841Z-debug-0.log
+10 silly logfile done cleaning log files
+11 silly packumentCache heap:4496293888 maxSize:1124073472 maxEntrySize:562036736
+12 verbose shrinkwrap failed to load node_modules/.package-lock.json out of date, updated: node_modules
+13 verbose cwd /work/wt/run-899-2
+14 verbose os Linux 4.19.0-gvisor
+15 verbose node v24.22.2
+16 verbose npm  v11.19.1
+17 verbose exit 0
+18 info ok

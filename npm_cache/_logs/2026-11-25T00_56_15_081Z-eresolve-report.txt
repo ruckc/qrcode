@@ -1,0 +1,28 @@
+'Log files:
+/work/wt/run-899-2/npm_cache/_logs/2026-11-25T00_56_15_081Z-debug-0.log
+
+# npm resolution error report
+
+While resolving: @sveltejs/kit@3.4.0
+Found: typescript@7.0.2
+node_modules/typescript
+  dev typescript@"^7.0.2" from the root project
+
+Could not resolve dependency:
+peerOptional typescript@"^6.0.0" from @sveltejs/kit@3.4.0
+node_modules/@sveltejs/kit
+  dev @sveltejs/kit@"^3.4.0" from the root project
+  peer @sveltejs/kit@"^3.0.0-next.0" from @sveltejs/adapter-static@4.0.1
+  node_modules/@sveltejs/adapter-static
+    dev @sveltejs/adapter-static@"^4.0.1" from the root project
+
+Conflicting peer dependency: typescript@6.0.3
+node_modules/typescript
+  peerOptional typescript@"^6.0.0" from @sveltejs/kit@3.4.0
+  node_modules/@sveltejs/kit
+    dev @sveltejs/kit@"^3.4.0" from the root project
+    peer @sveltejs/kit@"^3.0.0-next.0" from @sveltejs/adapter-static@4.0.1
+    node_modules/@sveltejs/adapter-static
+      dev @sveltejs/adapter-static@"^4.0.1" from the root project
+
+Fix the upstream dependency conflict, or retry this command with --force or --legacy-peer-deps to accept an incorrect (and potentially broken) dependency resolution.

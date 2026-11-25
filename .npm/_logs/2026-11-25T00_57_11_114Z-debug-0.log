@@ -1,0 +1,47 @@
+0 verbose cli /usr/local/bin/node /usr/local/bin/npm
+1 info using npm@11.19.1
+2 info using node@v24.22.2
+3 silly config load:file:/usr/local/lib/node_modules/npm/npmrc
+4 silly config load:file:/work/wt/run-899-2/.npmrc
+5 silly config load:file:/usr/local/etc/npmrc
+6 verbose title npm install @typescript/native
+7 verbose argv "install" "@typescript/native" "--legacy-peer-deps"
+8 verbose logfile logs-max:10 dir:/work/wt/run-899-2/.npm/_logs/2026-11-25T00_57_11_114Z-
+9 verbose logfile /work/wt/run-899-2/.npm/_logs/2026-11-25T00_57_11_114Z-debug-0.log
+10 silly logfile done cleaning log files
+11 silly packumentCache heap:4496293888 maxSize:1124073472 maxEntrySize:562036736
+12 verbose shrinkwrap failed to load node_modules/.package-lock.json out of date, updated: node_modules
+13 silly idealTree buildDeps
+14 silly fetch manifest @typescript/native@*
+15 silly packumentCache full:https://registry.npmjs.org/@typescript%2fnative cache-miss
+16 http fetch GET 404 https://registry.npmjs.org/@typescript%2fnative 330ms (cache skip)
+17 silly placeDep ROOT @typescript/native@ OK for: qrcode@0.0.1 want: *
+18 verbose stack HttpErrorGeneral: 404 Not Found - GET https://registry.npmjs.org/@typescript%2fnative - Not found
+18 verbose stack     at /usr/local/lib/node_modules/npm/node_modules/npm-registry-fetch/lib/check-response.js:103:15
+18 verbose stack     at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+18 verbose stack     at async RegistryFetcher.packument (/usr/local/lib/node_modules/npm/node_modules/pacote/lib/registry.js:90:19)
+18 verbose stack     at async RegistryFetcher.manifest (/usr/local/lib/node_modules/npm/node_modules/pacote/lib/registry.js:128:23)
+18 verbose stack     at async #fetchManifest (/usr/local/lib/node_modules/npm/node_modules/@npmcli/arborist/lib/arborist/build-ideal-tree.js:1346:20)
+18 verbose stack     at async #nodeFromEdge (/usr/local/lib/node_modules/npm/node_modules/@npmcli/arborist/lib/arborist/build-ideal-tree.js:1162:19)
+18 verbose stack     at async #buildDepStep (/usr/local/lib/node_modules/npm/node_modules/@npmcli/arborist/lib/arborist/build-ideal-tree.js:999:15)
+18 verbose stack     at async Arborist.buildIdealTree (/usr/local/lib/node_modules/npm/node_modules/@npmcli/arborist/lib/arborist/build-ideal-tree.js:180:7)
+18 verbose stack     at async Promise.all (index 1)
+18 verbose stack     at async Arborist.reify (/usr/local/lib/node_modules/npm/node_modules/@npmcli/arborist/lib/arborist/reify.js:118:5)
+19 verbose statusCode 404
+20 verbose pkgid @typescript/native@*
+21 error code E404
+22 error 404 Not Found - GET https://registry.npmjs.org/@typescript%2fnative - Not found
+23 error 404
+24 error 404  The requested resource '@typescript/native@*' could not be found or you do not have permission to access it.
+25 error 404
+26 error 404 Note that you can also install from a
+27 error 404 tarball, folder, http url, or git url.
+28 silly unfinished npm timer reify 1795568232284
+29 silly unfinished npm timer reify:loadTrees 1795568232285
+30 verbose cwd /work/wt/run-899-2
+31 verbose os Linux 4.19.0-gvisor
+32 verbose node v24.22.2
+33 verbose npm  v11.19.1
+34 verbose exit 1
+35 verbose code 1
+36 error A complete log of this run can be found in: /work/wt/run-899-2/.npm/_logs/2026-11-25T00_57_11_114Z-debug-0.log
