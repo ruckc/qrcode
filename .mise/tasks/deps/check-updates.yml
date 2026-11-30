@@ -1,0 +1,5 @@
+#MISE description="Check for latest npm packages and GitHub actions"
+tasks:
+  check-updates:
+    runner: node
+    command: ./.mise/tasks/deps/check-updates.js
