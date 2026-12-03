@@ -13,13 +13,13 @@
     "@sveltejs/adapter-static": "^4.0.1",
     "@sveltejs/kit": "^3.4.1",
     "@types/qrcode": "^1.5.6",
-    "svelte": "^5.59.2",
+    "svelte": "^5.60.0",
     "svelte-check": "^4.7.9",
     "typescript": "^6.0.3",
     "vite": "^8.4.1"
   },
   "dependencies": {
-    "@ruckc/truss-ui": "^1.64.3",
+    "@ruckc/truss-ui": "^1.65.1",
     "qrcode": "^1.5.4"
   },
   "engines": {
